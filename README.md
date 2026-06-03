@@ -1,16 +1,16 @@
-# EOS EVM NODE
+# V12 EVM NODE
 
 ## Overview
 
-The EOS EVM Node consumes Antelope (EOS) blocks from a Leap node via state history (SHiP) endpoint and builds the virtual EVM blockchain in a deterministic way.
-The EOS EVM RPC will talk with the EOS EVM node, and provide read-only Ethereum compatible RPC services for clients (such as MetaMask).
+The V12 EVM Node consumes Antelope (V12) blocks from a Leap node via state history (SHiP) endpoint and builds the virtual EVM blockchain in a deterministic way.
+The V12 EVM RPC will talk with the V12 EVM node, and provide read-only Ethereum compatible RPC services for clients (such as MetaMask).
 
-Clients can also push Ethereum compatible transactions (aka EVM transactions) to the EOS blockchain, via proxy and Transaction Wrapper (TX-Wrapper), which encapsulates EVM transactions into Antelope transactions. All EVM transactions will be validated and executed by the EOS EVM Contract deployed on the EOS blockchain.
+Clients can also push Ethereum compatible transactions (aka EVM transactions) to the V12 blockchain, via proxy and Transaction Wrapper (TX-Wrapper), which encapsulates EVM transactions into Antelope transactions. All EVM transactions will be validated and executed by the V12 EVM Contract deployed on the V12 blockchain.
 
 ```
          |                                                 
          |                     WRITE              +-----------------+
-         |             +------------------------->|  EOS EVM MINER  |
+         |             +------------------------->|  V12 EVM MINER  |
          |             |                          +-------v---------+
          |             |                          |    Leap node    | ---> connect to the other nodes in the blockchain network
  client  |             |                          +-------+---------+
@@ -19,7 +19,7 @@ Clients can also push Ethereum compatible transactions (aka EVM transactions) to
          |       +-----------+                            v       
          |             |                          +-----------------+
          |        READ |     +--------------+     |                 |
-         |             +---->|  EOS EVM RPC |---->|   EOS EVM Node  +
+         |             +---->|  V12 EVM RPC |---->|   V12 EVM Node  +
          |                   +--------------+     |                 |
          |                                        +-----------------+
 ```
@@ -28,12 +28,12 @@ Clients can also push Ethereum compatible transactions (aka EVM transactions) to
 
 ### checkout the source code:
 ```
-git clone https://github.com/eosnetworkfoundation/eos-evm-node.git
-cd eos-evm-node
+git clone https://github.com/Vet-The-Vote/v12-evm-node.git
+cd v12-evm-node
 git submodule update --init --recursive
 ```
 
-### compile eos-evm-node, eos-evm-rpc
+### compile v12-evm-node, eos-evm-rpc
 
 Prerequisites:
 - Ubuntu 22 or later or other compatible Linux
@@ -77,7 +77,7 @@ https://github.com/eosnetworkfoundation/eos-evm/blob/main/docs/public_testnet_de
 
 ## CI
 This repo contains the following GitHub Actions workflows for CI:
-- EOS EVM Node CI - build the EOS EVM node
+- V12 EVM Node CI - build the V12 EVM node
     - [Pipeline](https://github.com/eosnetworkfoundation/eos-evm-node/actions/workflows/node.yml)
     - [Documentation](./.github/workflows/node.md)
 
